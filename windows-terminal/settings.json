@@ -57,6 +57,11 @@
         "source": "Microsoft.WSL"
       },
       {
+        "guid": "{86e462af-e93d-5fdb-b168-c6c30b4cb65f}",
+        "name": "Ubuntu",
+        "source": "Microsoft.WSL"
+      },
+      {
         "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
         "name": "Git Bash",
         "source": "Git"

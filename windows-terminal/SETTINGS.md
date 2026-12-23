@@ -17,6 +17,31 @@
 3. Allow local scripts so the profile loads: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 4. Copy the settings: `Copy-Item $HOME\dotfiles\windows-terminal\settings.json $env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`
 5. Link the profile (admin PowerShell): `New-Item -ItemType SymbolicLink -Path $PROFILE -Target $HOME\dotfiles\powershell\Microsoft.PowerShell_profile.ps1`
+6. Install Ubuntu with WSL if needed, then add its ID (see below).
+
+### Add this computer's Ubuntu
+
+Each Ubuntu install gets its own ID, so a new computer or a reinstall needs its own entry. Without it, Ubuntu can go missing from the dropdown.
+
+1. Print the ID (PowerShell):
+
+```powershell
+Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Microsoft.WSL\*.json" | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).profiles } | Where-Object guid | Select-Object name, guid
+```
+
+2. If that ID is not in `windows-terminal/settings.json` yet, add this block to `profiles.list`, next to the other Ubuntu entries, with the ID filled in (keep its curly braces):
+
+```json
+{
+  "guid": "PASTE-ID-HERE",
+  "name": "Ubuntu",
+  "source": "Microsoft.WSL"
+},
+```
+
+3. Copy the settings again (step 4 above), then commit and push.
+
+Keep the entries for other computers. The Terminal ignores IDs it does not find, so only one Ubuntu shows up.
 
 ## Top level
 
@@ -46,7 +71,7 @@ All other keys use the Terminal defaults.
 
 - PowerShell: runs `pwsh.exe -NoLogo` (PowerShell 7 without the welcome banner).
 - Windows PowerShell and Command Prompt: the built-in Windows shells, kept visible in the dropdown.
-- Ubuntu (WSL), Git Bash and Azure Cloud Shell: stubs that let the Terminal list those shells. On a computer without them the entry is ignored and does not appear in the dropdown. Do not delete a stub from a computer that has the shell: the Terminal remembers it already generated the profile and will not create it again.
+- Ubuntu (WSL, one entry per computer), Git Bash and Azure Cloud Shell: stubs that let the Terminal list those shells. On a computer without them the entry is ignored and does not appear in the dropdown. Do not delete a stub from a computer that has the shell: the Terminal remembers it already generated the profile and will not create it again.
 
 ## schemes
 
