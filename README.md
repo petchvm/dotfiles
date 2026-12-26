@@ -86,3 +86,33 @@ New-Item -ItemType SymbolicLink -Path $PROFILE -Target $HOME\dotfiles\powershell
 
 **Notes:**
 - Open a new PowerShell tab afterwards so the profile loads.
+
+## Claude Code
+
+`claude/CLAUDE.md` holds the instructions Claude follows in every project, and `claude/settings.json` keeps Claude's name out of commits and pull requests. The terminal version and the Code tab of the desktop app read both from `~/.claude`. Claude Code also writes to `settings.json` itself, and there are bug reports about links to that file breaking, so copy it instead of symlinking.
+
+**Create the folder if needed (PowerShell):**
+```powershell
+New-Item -ItemType Directory -Force $HOME\.claude
+```
+
+**Link the instructions (PowerShell - Run as Administrator):**
+```powershell
+New-Item -ItemType SymbolicLink -Path $HOME\.claude\CLAUDE.md -Target $HOME\dotfiles\claude\CLAUDE.md
+```
+
+**Copy the settings (PowerShell):**
+```powershell
+Copy-Item $HOME\dotfiles\claude\settings.json $HOME\.claude\settings.json
+```
+
+**Save changed settings back to the repo (PowerShell):**
+```powershell
+Copy-Item $HOME\.claude\settings.json $HOME\dotfiles\claude\settings.json
+```
+
+**Notes:**
+- If either file already exists in `~/.claude`, merge it first. The link path must not exist yet, and the copy overwrites.
+- Start a new session afterwards so Claude reads the instructions.
+- Cloud sessions do not read `~/.claude`, so Claude adds its name to commits and pull requests there. To avoid that, commit a `.claude/settings.json` with the same `attribution` block to the repo you work on, and a `CLAUDE.md` if the instructions should apply too.
+- Only add files written by hand. The rest of `~/.claude` holds conversations, caches and sometimes the login, and does not belong in a repo, not even a private one.
