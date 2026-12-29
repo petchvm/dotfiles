@@ -1,0 +1,61 @@
+;; kanata.kbd - CapsLock Navigation Layer
+
+(defcfg
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+
+  ;; Needs kanata 1.13.0 or newer. Turns off a check that misfires on non-US
+  ;; layouts like Colemak: https://github.com/jtroo/kanata/issues/2115
+  windows-sync-keystates none
+)
+
+(defvar
+  tap-time  200
+  hold-time 200
+)
+
+(defalias
+  ;; Ctrl held to Ctrl+Bspc immediately; else tap=Bspc, hold=nav layer
+  ext (fork
+        (tap-hold-press $tap-time $hold-time bspc (layer-while-held nav))
+        C-bspc
+        (lctl rctl))
+)
+
+;; Physical key names are QWERTY positions regardless of OS layout.
+;; Keys are visually arranged to mimic their physical placement on the keyboard.
+(defsrc
+  caps           u    i    o    p
+  a    s    d    f    j    k    l    scln
+  v
+)
+
+(deflayer base
+  @ext           u    i    o    p
+  a    s    d    f    j    k    l    scln
+  v
+)
+
+(deflayermap (nav)
+
+  ;; Left home row: Modifiers and Escape
+  a    esc
+  s    lalt
+  d    lsft
+  f    lctl
+
+  ;; Right top row: Line and Page Navigation
+  u    home
+  i    up
+  o    end
+  p    del
+
+  ;; Right home row: Arrow Cluster and Backspace
+  j    lft
+  k    down
+  l    rght
+  scln bspc
+
+  ;; Bottom row: Paste as Plain Text (PowerToys default: Win + Ctrl + Alt + V)
+  v    M-C-A-v
+)
