@@ -2,35 +2,18 @@
 
 (defcfg
   process-unmapped-keys yes
-  concurrent-tap-hold yes
   windows-sync-keystates none
 )
 
-(defvar
-  tap-time  200
-  hold-time 200
-)
-
-(defalias
-  ;; Ctrl held to Ctrl+Bspc immediately; else tap=Bspc, hold=nav layer
-  ext (fork
-        (tap-hold-press $tap-time $hold-time bspc (layer-while-held nav))
-        C-bspc
-        (lctl rctl))
-)
-
 ;; Physical key names are QWERTY positions regardless of OS layout.
-;; Keys are visually arranged to mimic their physical placement on the keyboard.
-(defsrc
-  caps           u    i    o    p
-  a    s    d    f    j    k    l    scln
-  v
-)
+(defsrc)
 
-(deflayer base
-  @ext           u    i    o    p
-  a    s    d    f    j    k    l    scln
-  v
+(deflayermap (base)
+  ;; Ctrl held to Ctrl+Bspc immediately; else tap=Bspc, hold=nav layer
+  caps (fork
+         (tap-hold-press 200 200 bspc (layer-while-held nav))
+         C-bspc
+         (lctl rctl))
 )
 
 (deflayermap (nav)
