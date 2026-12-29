@@ -3,9 +3,6 @@
 (defcfg
   process-unmapped-keys yes
   concurrent-tap-hold yes
-
-  ;; Needs kanata 1.13.0 or newer. Turns off a check that misfires on non-US
-  ;; layouts like Colemak: https://github.com/jtroo/kanata/issues/2115
   windows-sync-keystates none
 )
 
