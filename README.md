@@ -7,6 +7,7 @@ Each program has a folder here that holds its real config file. The computer eit
 | `windows-terminal/settings.json` | Windows Terminal's `LocalState` folder | Copy |
 | `powershell/Microsoft.PowerShell_profile.ps1` | `$PROFILE` | Link |
 | `mpv/mpv.conf` | mpv's `portable_config` folder in Scoop | Link |
+| `kanata/kanata.kbd` | `$HOME\Kanata` | Link |
 | `claude/CLAUDE.md` | `~/.claude` | Link |
 | `claude/settings.json` | `~/.claude` | Copy |
 
@@ -83,6 +84,20 @@ New-Item -ItemType SymbolicLink -Path $HOME\scoop\apps\mpv\current\portable_conf
 ```
 
 Scoop keeps `portable_config` when mpv updates, so the link stays. Link only the file, not the folder, because mpv also saves watch positions and cache there.
+
+## Kanata
+
+Tapping Caps Lock sends Backspace, and holding it turns on a navigation layer.
+
+Needs Kanata 1.13.0 or newer. Older versions reject `windows-sync-keystates none` and will not load the config.
+
+Download it from the [releases page](https://github.com/jtroo/kanata/releases/), put `kanata_windows_gui_winIOv2_x64.exe` in `$HOME\Kanata`, then link the config next to it:
+
+```powershell
+New-Item -ItemType SymbolicLink -Path $HOME\Kanata\kanata.kbd -Target $HOME\dotfiles\kanata\kanata.kbd
+```
+
+To start it with Windows, hold Alt and drag the `.exe` into `shell:startup` to make a shortcut, or better, create a task in Task Scheduler. In a task, set `Start in` to the `Kanata` folder, because Kanata loads `kanata.kbd` from the folder it starts in.
 
 ## Claude Code
 
